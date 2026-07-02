@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Editar Livro</title>
+</head>
+<body>
+
+    <h1>Editar Livro</h1>
+
+    <form method="POST">
+
+        <label>Título:</label>
+        <input type="text" name="titulo" value="{{ livro.titulo }}" required>
+        <br><br>
+
+        <label>Autor:</label>
+        <input type="text" name="autor" value="{{ livro.autor }}" required>
+        <br><br>
+
+        <label>Gênero:</label>
+        <input type="text" name="genero" value="{{ livro.genero }}">
+        <br><br>
+
+        <label>Ano de Publicação:</label>
+        <input type="number" name="ano_publicacao" value="{{ livro.ano_publicacao }}">
+        <br><br>
+
+        <label>Editora:</label>
+        <input type="text" name="editora" value="{{ livro.editora }}">
+        <br><br>
+
+        <label>Páginas:</label>
+        <input type="number" name="paginas" value="{{ livro.paginas }}">
+        <br><br>
+
+        <label>Status:</label>
+        <input type="text" name="status" value="{{ livro.status }}">
+        <br><br>
+
+        <label>Localização:</label>
+        <input type="text" name="localizacao" value="{{ livro.localizacao }}">
+        <br><br>
+
+        <button type="submit">Salvar Alterações</button>
+
+    </form>
+
+    <br>
+
+    <a href="{{ url_for('interface_web') }}">Voltar</a>
+
+</body>
+</html>

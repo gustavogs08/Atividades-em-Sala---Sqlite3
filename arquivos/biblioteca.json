@@ -1,0 +1,13 @@
+[
+    {
+        "isbn": null,
+        "titulo": null,
+        "autor": null,
+        "genero": null,
+        "ano_publicacao": null,
+        "editora": null,
+        "paginas": null,
+        "status": null,
+        "localizacao": null
+    }
+]

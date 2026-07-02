@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block titulo %}
+    <title>Biblioteca</title>
+{% endblock %}
+
+{% block conteudo %}
+<h1 class="display-6">Biblioteca Flask</h1>
+<div class="col-sm-8">
+<table class="table table-dark table-hover">
+    <thead>
+        <tr class="table-dark">
+            {% for key in biblioteca[0].items() %}
+                {% if key[0] == 'isbn' %}
+                    <th>{{ key[0] | upper }}</th>
+                {% else %}
+                    <th>{{ key[0] | replace('_',' ') | capitalize }}</th>
+                {% endif %}
+            {% endfor %}
+            <th></th>
+        </tr>
+    </thead>
+{% for livro in biblioteca %}
+        <tbody>
+            <tr>
+                <td>{{ livro['isbn'] }}</td>
+                <td>
+    ISBN TESTE: {{ livro['isbn'] }}
+</td>
+                <td>{{ livro.titulo }}</td>
+                <td>{{ livro.autor }}</td>
+                <td>{{ livro.genero }}</td>
+                <td>{{ livro.ano_publicacao }}</td>
+                <td>{{ livro.editora }}</td>
+                <td>{{ livro.paginas }}</td>
+                <td>{{ livro['status'] }}</td>
+                <td>{{ livro['localizacao'] }}</td>
+                <td>
+                    <a href="{{ url_for('atualizar_livro', isbn=livro['isbn']) }}" class="btn btn-warning btn-sm">Editar</a>
+                    <form action="{{ url_for('deletar_livro', isbn=livro['isbn']) }}" method="POST" onsubmit="return confirm('Confirmar exclusão?');" style="display:inline;">
+                        <button type="submit" class="btn btn-danger btn-sm">Excluir</button>
+                    </form>
+                </td>
+            </tr>
+        </tbody>
+{% endfor %}
+</table>
+</div>
+{% endblock %}
